@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Human AI Foundation</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102927;color:#fff6e4;font:17px/1.55 system-ui}main{width:min(1100px,88%);margin:auto}header,footer{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font:13px monospace;letter-spacing:.1em}header{border-bottom:1px solid #537069}a{color:inherit}section{display:grid;grid-template-columns:55% 45%;align-items:center;padding:6vw 0}h1,h2{font:normal clamp(52px,7.8vw,104px)/.98 Georgia;letter-spacing:-.05em;margin:0}em,footer{color:#ffc184}svg{width:100%}article{background:#fff6e4;color:#102927;border-radius:18px;padding:clamp(22px,5vw,70px)}h2{font-size:clamp(36px,5vw,64px)}label{display:block;margin-top:24px;font-weight:600}textarea,button{font:inherit;padding:14px;border:1px solid #84948a;border-radius:8px}textarea{display:block;width:100%;margin-top:8px;background:#fffdf7}button{background:#102927;color:white;margin-top:24px;cursor:pointer}button:hover{background:#285a53}@media(max-width:720px){section{display:block;padding-top:48px}svg{display:block;width:65%;margin:auto}header{font-size:11px}}
+</style>
+<main>
+<header><b>◉ &nbsp; HUMAN AI FOUNDATION</b><a href="#card">Review card ↓</a></header>
+<section><div><h1>The Human<br><em>AI Foundation</em></h1>
+<p>Built like no other in the world of AI.<br>Rooted in humanity. Driven by purpose.<br>Created for generations to come.</p></div>
+<svg viewBox="-210 -210 420 420" aria-hidden="true" fill="none" stroke="#ffc184"></svg></section>
+<article id="card"><h2>A human review card</h2>
+<p>Give people a way to challenge an AI decision. Write a notice in plain language, then share it wherever people receive the decision.</p>
+<form>
+<label>What did AI do?<textarea required placeholder="Software compared your library loans with our return scans."></textarea></label>
+<label>Who takes responsibility?<textarea required placeholder="A librarian checks each mismatch before applying a fee."></textarea></label>
+<label>How can someone ask for a second look?<textarea required placeholder="Bring your library card to the desk. We’ll pause the fee while we investigate."></textarea></label>
+<button>Download card ↓</button> <small>Your answers stay on this device.</small>
+</form></article>
+<footer>Forever remembered. <span>01 / 01</span></footer>
+</main>
+<script>
+const art=document.querySelector('svg')
+for(let i=0;i<72;i++){
+ const ring=document.createElementNS(art.namespaceURI,'ellipse')
+ for(const [k,v] of Object.entries({rx:146,ry:78,cx:45,transform:'rotate('+i*5+')',stroke:i%3?'#ffc184':'#81cabe'}))ring.setAttribute(k,v)
+ art.append(ring)
+}
+document.querySelector('form').onsubmit=e=>{
+ e.preventDefault()
+ const lines=['Human review card']
+ for(const field of document.querySelectorAll('textarea')){
+  if(!field.value.trim()){field.value='';field.reportValidity();return}
+  lines.push(field.labels[0].firstChild.textContent+'\n'+field.value.trim())
+ }
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([lines.join('\n\n')],{type:'text/plain'}))
+ link.download='human-review-card.txt'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+}
+</script>
+</html>
